@@ -4,7 +4,7 @@
 
 Projet d'études pratiques, 3e année d'informatique à l'INSA Rennes (2025-2026, semestres 5 et 6), supervisé par Katja Zibrek.
 
-> Ce dépôt est une vitrine : il présente le projet à travers la soutenance finale. Le projet Unreal Engine lui-même n'est pas publié.
+> Ce dépôt sert de vitrine et présente le projet à travers la soutenance finale. Le projet Unreal Engine lui-même n'est pas publié.
 
 **[Voir les slides de la soutenance (PDF)](soutenance.pdf)**
 
@@ -12,15 +12,13 @@ Projet d'études pratiques, 3e année d'informatique à l'INSA Rennes (2025-2026
 
 [![Démo du prototype](https://img.youtube.com/vi/vwSNiX_6F8w/maxresdefault.jpg)](https://youtu.be/vwSNiX_6F8w)
 
----
-
 ## Le projet
 
-Un humain virtuel (MetaHuman) avec lequel on converse à voix haute en VR, et dont **le regard exprime une personnalité**. L'agent suit le regard de l'utilisateur grâce à l'eye-tracking du casque, et adapte ses mouvements d'yeux et de tête selon un trait de personnalité : extraverti ou introverti.
+Un humain virtuel (MetaHuman) avec lequel on converse à voix haute en VR, et dont **le regard exprime une personnalité**. L'agent suit le regard de l'utilisateur grâce à l'eye-tracking du casque, et adapte ses mouvements d'yeux et de tête selon un trait de personnalité, extraverti ou introverti.
 
-**Semestre 5 (septembre – décembre 2025) : un agent conversationnel en VR.** Conversation vocale complète avec le personnage (reconnaissance vocale, réponse générée par un LLM, synthèse vocale), avec un regard encore aléatoire.
+**Au semestre 5 (de septembre à décembre 2025), un agent conversationnel en VR.** On pouvait déjà parler au personnage à voix haute, avec reconnaissance vocale, réponse générée par un LLM et synthèse vocale, mais son regard restait aléatoire.
 
-**Semestre 6 (janvier – mai 2026) : un regard qui transmet une personnalité.** Objectifs :
+**Au semestre 6 (de janvier à mai 2026), un regard qui transmet une personnalité.** Nous voulions
 - transmettre des émotions et des traits de personnalité par le comportement non verbal ;
 - converser de façon crédible, avec synchronisation labiale (lip sync) ;
 - faire réagir l'agent au regard réel de l'utilisateur.
@@ -29,47 +27,48 @@ Un humain virtuel (MetaHuman) avec lequel on converse à voix haute en VR, et do
 
 | Brique | Rôle |
 |---|---|
-| **Eye-tracking** | Le casque HTC Vive mesure où regarde l'utilisateur ; l'agent peut ainsi soutenir ou éviter son regard |
+| **Eye-tracking** | Le casque HTC Vive mesure où regarde l'utilisateur, ce qui permet à l'agent de soutenir ou d'éviter son regard |
 | **Personality Gaze (yeux)** | Rotation et interpolation des yeux du MetaHuman, paramétrées selon le profil extraverti ou introverti |
 | **Personality Gaze (tête)** | Mouvements de tête cohérents avec le regard et la personnalité |
 | **Émotions** | Expressions faciales pilotées par les Animation Blueprints |
-| **Conversation** | Pipeline voix → texte → LLM → voix, d'abord via l'API OpenAI, puis via le plugin ConvAI pour bénéficier du lip sync et d'animations de conversation |
+| **Conversation** | La voix est transcrite et envoyée à un LLM, puis la réponse est lue à voix haute. D'abord avec l'API OpenAI, ensuite avec le plugin ConvAI pour avoir le lip sync et des animations de conversation |
 
 Les comportements de regard s'appuient sur des travaux de recherche en perception, notamment sur la façon dont le regard d'un personnage virtuel influence la personnalité perçue (Ruhland, Zibrek et McDonnell, 2015), et sur le modèle des traits de personnalité de Lewis Goldberg (Big Five).
 
 ## Choix techniques
 
-**API OpenAI ou plugin ConvAI ?** Nous avons comparé les deux approches pour la conversation :
+**API OpenAI ou plugin ConvAI ?** Nous avons comparé les deux approches pour la conversation.
 
 | | API OpenAI | Plugin ConvAI |
 |---|---|---|
-| Lip sync | ❌ | ✅ |
-| Animations de conversation | ❌ | ✅ (quelques-unes) |
-| Latence question → réponse | Faible | Élevée |
+| Lip sync | Non | Oui |
+| Animations de conversation | Non | Oui, quelques-unes |
+| Latence entre question et réponse | Faible | Élevée |
 | Coût | Gratuit | Gratuit (avec limites) |
 
-ConvAI a été retenu pour le lip sync et les animations, indispensables à la crédibilité du personnage, au prix d'une latence plus forte.
+Nous avons pris ConvAI pour le lip sync et les animations, sans lesquels le personnage ne paraissait pas crédible. En échange, il répond plus lentement.
 
 ## Difficultés rencontrées
 
-- **Plugin limité** : 100 requêtes par mois dans l'offre gratuite, et des fonctionnalités gratuites modifiées en cours de projet.
-- **Animations corrompues** : environ la moitié des animations fournies par ConvAI étaient inutilisables.
-- **Calibration** de l'eye-tracking du HTC Vive, délicate à stabiliser.
-- **Poids du projet** : Unreal Engine et les MetaHumans demandent une machine puissante et génèrent des fichiers volumineux.
+- L'offre gratuite de ConvAI se limite à 100 requêtes par mois, et certaines fonctions gratuites ont changé en cours de projet.
+- Environ la moitié des animations fournies par ConvAI étaient corrompues et inutilisables.
+- La calibration de l'eye-tracking du HTC Vive a été difficile à stabiliser.
+- Unreal Engine et les MetaHumans demandent une machine puissante et produisent des fichiers volumineux.
 
 ## Stack
 
-`Unreal Engine 5.7` · `Blueprints` · `MetaHuman` · `HTC Vive (eye-tracking)` · `SteamVR` · `API OpenAI` · `ConvAI`
+`Unreal Engine 5.7` `Blueprints` `MetaHuman` `HTC Vive (eye-tracking)` `SteamVR` `API OpenAI` `ConvAI`
 
 ## Équipe
 
-Projet réalisé à cinq, en deux sous-groupes : l'un sur l'intégration et le réglage de ConvAI, l'autre sur les émotions et les interactions avec le MetaHuman.
+Nous étions cinq, répartis en deux sous-groupes. L'un s'occupait de l'intégration et du réglage de ConvAI, l'autre des émotions et des interactions avec le MetaHuman.
 
-Amadou B. · Tom B. · Maël J. · Thomas L. · **Alexandre R.**
+Amadou B., Tom B., Maël J., Thomas L. et **Alexandre R.**
 
-**Ma contribution :**
-- **Semestre 5 (septembre – décembre 2025) :** étude de la littérature scientifique sur le regard humain en conversation, pour comprendre comment et pourquoi nous bougeons les yeux, puis développement du comportement de regard du personnage, avec des mouvements d'yeux naturels (encore aléatoires à ce stade).
-- **Semestre 6 (janvier – mai 2026) :** intégration du plugin ConvAI pour une conversation fluide et naturelle (lip sync, animations de parole, regard), et développement du comportement de regard « extraverti ».
+**Ma contribution**
+
+- Au semestre 5, j'ai étudié la littérature scientifique sur le regard humain en conversation, pour comprendre comment et pourquoi nous bougeons les yeux. J'ai ensuite développé le comportement de regard du personnage, avec des mouvements d'yeux naturels mais encore aléatoires à ce stade.
+- Au semestre 6, j'ai intégré le plugin ConvAI pour rendre la conversation plus fluide, avec le lip sync et les animations de parole. J'ai aussi développé le comportement de regard « extraverti ».
 
 
 ## Références
