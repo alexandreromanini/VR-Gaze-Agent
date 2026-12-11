@@ -70,7 +70,6 @@ Amadou B., Tom B., Maël J., Thomas L. et **Alexandre R.**
 - Au semestre 5, j'ai étudié la littérature scientifique sur le regard humain en conversation, pour comprendre comment et pourquoi nous bougeons les yeux. J'ai ensuite développé le comportement de regard du personnage, avec des mouvements d'yeux naturels mais encore aléatoires à ce stade.
 - Au semestre 6, j'ai intégré le plugin ConvAI pour rendre la conversation plus fluide, avec le lip sync et les animations de parole. J'ai aussi développé le comportement de regard « extraverti ».
 
-
 ## Références
 
 1. K. Ruhland, K. Zibrek, R. McDonnell. *Perception of personality through eye gaze of realistic and cartoon models.* ACM Symposium on Applied Perception, 2015.
